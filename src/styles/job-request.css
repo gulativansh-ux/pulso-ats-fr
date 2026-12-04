@@ -1,0 +1,152 @@
+/* Job request form + client requests — light mode */
+
+.job-request-page .card {
+  background: var(--bg-1);
+  border-color: var(--border);
+}
+
+.job-request-notice {
+  border-radius: 3px;
+  border: 1px solid rgba(230, 148, 25, 0.35);
+  background: rgba(230, 148, 25, 0.08);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #edb35c;
+}
+
+.job-request-notice strong {
+  font-weight: 700;
+  color: inherit;
+}
+
+html.theme-light .job-request-notice {
+  border-color: rgba(230, 148, 26, 0.45);
+  background: #fdf7ed;
+  color: #905d10;
+}
+
+html.theme-light .job-request-page .form-panel {
+  background: var(--bg-1);
+  border-color: var(--border);
+}
+
+html.theme-light .pending-job-request-card {
+  border-color: rgba(37, 106, 235, 0.35);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 106, 235, 0.08) 0%,
+    rgba(31, 124, 81, 0.06) 100%
+  );
+}
+
+html.theme-light .pending-job-request-card__client {
+  color: var(--link-accent);
+}
+
+html.theme-light .pending-job-request-card__urgency {
+  color: #aa6e13;
+}
+
+html.theme-light .pending-job-request-card__notify-link {
+  border-color: rgba(230, 148, 26, 0.45);
+  background: #fdf7ed;
+  color: #aa6e13;
+}
+
+html.theme-light .pending-job-request-card__notify-link:hover {
+  background: #f9e7cc;
+  border-color: rgba(230, 148, 26, 0.65);
+  color: #905d10;
+}
+
+/* Client requests admin / company pages */
+html.theme-light .client-requests-stat {
+  background: var(--bg-1);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-light .client-requests-stat--purple .client-requests-stat__label {
+  color: #2866d9;
+}
+
+html.theme-light .client-requests-stat--amber .client-requests-stat__label {
+  color: #aa6e13;
+}
+
+html.theme-light .client-requests-stat--green .client-requests-stat__label {
+  color: #196340;
+}
+
+html.theme-light .client-requests-stat--violet .client-requests-stat__label {
+  color: #2866d9;
+}
+
+html.theme-light .client-requests-search .input,
+html.theme-light .client-requests-filter__select {
+  background: var(--bg-1);
+}
+
+html.theme-light .client-requests-pending-pill {
+  border-color: rgba(230, 148, 26, 0.45);
+  background: #fdf7ed;
+  color: #905d10;
+}
+
+html.theme-light .client-requests-alert {
+  border-color: rgba(223, 89, 84, 0.35);
+  background: #fdf4f3;
+  color: #b32722;
+}
+
+html.theme-light .client-requests-table-wrap {
+  background: var(--bg-1);
+  border-color: var(--border);
+}
+
+html.theme-light .client-requests-table thead {
+  background: var(--bg-2);
+}
+
+html.theme-light .client-request-badge--pending {
+  border-color: rgba(230, 148, 26, 0.45);
+  background: #fdf7ed;
+  color: #905d10;
+}
+
+html.theme-light .client-request-badge--approved {
+  border-color: rgba(31, 124, 81, 0.4);
+  background: #eefbf5;
+  color: #196340;
+}
+
+html.theme-light .client-request-badge--scheduled {
+  border-color: rgba(37, 106, 235, 0.4);
+  background: #f0f5fe;
+  color: #1d5ed8;
+}
+
+html.theme-light .client-request-badge--rescheduled {
+  border-color: rgba(58, 121, 237, 0.35);
+  background: #f4f7fe;
+  color: #2866d9;
+}
+
+html.theme-light .client-request-badge--rejected {
+  border-color: rgba(223, 89, 84, 0.35);
+  background: #fdf4f3;
+  color: #b32722;
+}
+
+html.theme-light .client-requests-table__menu {
+  background: var(--bg-1);
+  border-color: var(--border-strong);
+}
+
+html.theme-light .client-request-detail-modal__hero,
+html.theme-light .client-request-detail-modal__card {
+  background: var(--bg-1);
+  border-color: var(--border);
+  box-shadow: none;
+}

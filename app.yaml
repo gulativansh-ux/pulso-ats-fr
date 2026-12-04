@@ -1,0 +1,16 @@
+# service: staging-upstartaec-ats-fe
+runtime: nodejs24
+
+handlers:
+  - url: /(.*\..+)$
+    static_files: dist/\1
+    upload: dist/(.*\..+)$
+
+  - url: /.* 
+    static_files: dist/index.html
+    upload: dist/index.html
+
+
+  - url: /google(.*)\.html
+    static_files: google\1.html
+    upload: google(.*)\.html

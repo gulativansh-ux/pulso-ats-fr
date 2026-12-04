@@ -1,0 +1,12 @@
+import type { TextareaHTMLAttributes } from 'react'
+import { cn } from './cn'
+
+export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <textarea
+      className={cn('textarea shadow-sm', className)}
+      {...props}
+    />
+  )
+}
+

@@ -1,0 +1,193 @@
+/* Remap legacy Tailwind light utilities inside app shell + portaled overlays */
+:is(.app-main, .app-portal) {
+  color: var(--text-primary);
+}
+
+.app-main {
+  background: var(--bg-0);
+}
+
+/* Handle both descendants and the container itself (e.g. portaled modals) */
+:is(.app-main, .app-portal):is(.bg-white, .bg-white\/80, .bg-white\/90, .\!bg-white),
+:is(.app-main, .app-portal) :is(.bg-white, .bg-white\/80, .bg-white\/90, .\!bg-white) {
+  background-color: var(--bg-2) !important;
+}
+
+html.theme-light :is(.app-main, .app-portal):is(.bg-white, .bg-white\/80, .bg-white\/90, .\!bg-white),
+html.theme-light :is(.app-main, .app-portal) :is(.bg-white, .bg-white\/80, .bg-white\/90, .\!bg-white) {
+  background-color: var(--bg-1) !important;
+}
+
+:is(.app-main, .app-portal):is(.bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-50\/90),
+:is(.app-main, .app-portal) :is(.bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-50\/90) {
+  background-color: var(--bg-3) !important;
+}
+
+:is(.app-main, .app-portal):is(.bg-slate-100, .from-white),
+:is(.app-main, .app-portal) :is(.bg-slate-100, .from-white) {
+  background-color: var(--bg-3) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-gradient-to-r, .bg-gradient-to-b) {
+  background: var(--bg-3) !important;
+}
+
+:is(.app-main, .app-portal) .bg-slate-200 {
+  background-color: var(--bg-4) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-slate-300) {
+  background-color: var(--bg-4) !important;
+}
+
+:is(.app-main, .app-portal):is(.border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-300, .border-slate-400),
+:is(.app-main, .app-portal)
+  :is(
+    .border-slate-100,
+    .border-slate-200,
+    .border-slate-200\/80,
+    .border-slate-300,
+    .border-slate-400,
+    .divide-slate-100 > :not([hidden]) ~ :not([hidden])
+  ) {
+  border-color: var(--border-subtle) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-slate-900, .text-slate-800) {
+  color: var(--text-primary) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-slate-700, .text-slate-600) {
+  color: var(--text-secondary) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-slate-500, .text-slate-400, .text-slate-300) {
+  color: var(--text-muted) !important;
+}
+
+:is(.app-main, .app-portal) :is(.placeholder\:text-slate-400)::placeholder {
+  color: var(--text-faint) !important;
+}
+
+:is(.app-main, .app-portal) .hover\:bg-slate-50:hover,
+:is(.app-main, .app-portal) .hover\:bg-slate-100:hover,
+:is(.app-main, .app-portal) .hover\:bg-slate-200:hover,
+:is(.app-main, .app-portal) .hover\:file\:bg-slate-50:hover::file-selector-button {
+  background-color: var(--bg-3) !important;
+}
+
+:is(.app-main, .app-portal) .hover\:text-slate-900:hover,
+:is(.app-main, .app-portal) .hover\:text-slate-800:hover,
+:is(.app-main, .app-portal) .hover\:text-slate-700:hover {
+  color: var(--text-primary) !important;
+}
+
+:is(.app-main, .app-portal) .hover\:border-slate-300:hover,
+:is(.app-main, .app-portal) .hover\:border-slate-400:hover {
+  border-color: var(--border) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-indigo-50, .bg-indigo-100, .bg-sky-50) {
+  background-color: rgba(var(--accent-rgb), 0.08) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-sky-100) {
+  background-color: rgba(var(--accent-blue-rgb), 0.12) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-indigo-600, .text-indigo-700, .text-sky-600, .text-sky-700, .text-sky-800) {
+  color: var(--accent-primary) !important;
+}
+
+:is(.app-main, .app-portal) :is(.border-sky-300, .border-sky-400) {
+  border-color: rgba(var(--accent-blue-rgb), 0.35) !important;
+}
+
+:is(.app-main, .app-portal) .bg-indigo-600 {
+  background: var(--gradient-brand) !important;
+  color: var(--text-inverse) !important;
+}
+
+:is(.app-main, .app-portal) :is(.border-rose-200, .border-rose-300) {
+  border-color: rgba(var(--accent-red-rgb), 0.35) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-rose-50, .bg-rose-50\/40) {
+  background-color: rgba(var(--accent-red-rgb), 0.1) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-rose-600, .text-rose-700) {
+  color: var(--accent-red) !important;
+}
+
+:is(.app-main, .app-portal) :is(.border-amber-200, .border-amber-300) {
+  border-color: rgba(var(--accent-amber-rgb), 0.35) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-amber-50, .bg-amber-100) {
+  background-color: rgba(var(--accent-amber-rgb), 0.1) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700) {
+  color: var(--accent-amber) !important;
+}
+
+:is(.app-main, .app-portal) :is(.border-emerald-200, .border-emerald-300) {
+  border-color: rgba(var(--accent-rgb), 0.35) !important;
+}
+
+:is(.app-main, .app-portal) :is(.bg-emerald-50, .bg-emerald-100) {
+  background-color: rgba(var(--accent-rgb), 0.1) !important;
+}
+
+:is(.app-main, .app-portal) :is(.text-emerald-900, .text-emerald-800, .text-emerald-700) {
+  color: var(--accent-primary) !important;
+}
+
+:is(.app-main, .app-portal) .hover\:bg-rose-50:hover {
+  background-color: rgba(var(--accent-red-rgb), 0.12) !important;
+}
+
+:is(.app-main, .app-portal) .hover\:text-rose-600:hover {
+  color: var(--accent-red) !important;
+}
+
+:is(.app-main, .app-portal) .shadow-sm,
+:is(.app-main, .app-portal) .shadow-lg,
+:is(.app-main, .app-portal) .shadow-2xl {
+  box-shadow: var(--shadow-md) !important;
+}
+
+:is(.app-main, .app-portal) :is(.ring-slate-200, .ring-slate-300),
+:is(.app-main, .app-portal) .ring-offset-white {
+  --tw-ring-color: var(--border) !important;
+  --tw-ring-offset-color: var(--bg-0) !important;
+}
+
+:is(.app-main, .app-portal) :is(.focus\:ring-sky-400:focus, .focus\:ring-sky-500\/30:focus, .focus-within\:ring-sky-400:focus-within) {
+  --tw-ring-color: rgba(var(--accent-rgb), 0.45) !important;
+}
+
+:is(.app-main, .app-portal) :is(.focus\:border-sky-400:focus, .focus-within\:border-sky-400:focus-within) {
+  border-color: var(--accent-primary) !important;
+}
+
+:is(.app-main, .app-portal) :is(.ring-sky-400, .ring-2.ring-sky-400) {
+  --tw-ring-color: rgba(var(--accent-rgb), 0.45) !important;
+}
+
+:is(.app-main, .app-portal) .\[\&_pre\]\:bg-slate-100 pre {
+  background-color: var(--bg-3) !important;
+}
+
+:is(.app-main, .app-portal) :is(.file\:border-slate-200)::file-selector-button {
+  border-color: var(--border) !important;
+}
+
+:is(.app-main, .app-portal) :is(.file\:bg-white)::file-selector-button {
+  background-color: var(--bg-3) !important;
+}
+
+:is(.app-main, .app-portal) :is(.file\:text-slate-700)::file-selector-button {
+  color: var(--text-secondary) !important;
+}

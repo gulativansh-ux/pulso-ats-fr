@@ -1,0 +1,4 @@
+# Custom domain → App Engine service (deploy: gcloud app deploy dispatch.yaml)
+# Production appspot:  ats-upstartaec.lm.r.appspot.com          → default
+# Staging appspot:    staging-upstartaec-ats-fe-dot-ats-upstartaec.lm.r.appspot.com → staging-upstartaec-ats-fe
+# 

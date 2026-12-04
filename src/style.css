@@ -1,0 +1,105 @@
+@import './styles/tokens.css';
+@import './styles/components.css';
+@import './styles/bridge.css';
+@import './styles/dashboard.css';
+@import './styles/job-request.css';
+@import './styles/jobs.css';
+@import './styles/job-editor.css';
+@import './styles/linkedin-batches.css';
+@import './styles/kanban.css';
+@import './styles/candidate-details.css';
+@import './styles/public-candidate-share.css';
+@import './styles/all-candidates.css';
+@import './styles/admin-management.css';
+@import './styles/clients-hub.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Beat Tailwind utilities for themed shells (incl. portaled modals) */
+@layer utilities {
+  :is(.app-main, .app-portal):is(.bg-white, .bg-white\/80, .bg-white\/90, .\!bg-white),
+  :is(.app-main, .app-portal) :is(.bg-white, .bg-white\/80, .bg-white\/90, .\!bg-white) {
+    background-color: var(--bg-2) !important;
+  }
+
+  :is(.app-main, .app-portal):is(.bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-50\/90),
+  :is(.app-main, .app-portal) :is(.bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-50\/90) {
+    background-color: var(--bg-3) !important;
+  }
+
+  :is(.app-main, .app-portal):is(.bg-slate-100, .from-white),
+  :is(.app-main, .app-portal) :is(.bg-slate-100, .from-white) {
+    background-color: var(--bg-3) !important;
+  }
+
+  :is(.app-main, .app-portal) :is(.text-slate-900, .text-slate-800) {
+    color: var(--text-primary) !important;
+  }
+
+  :is(.app-main, .app-portal) :is(.text-slate-700, .text-slate-600) {
+    color: var(--text-secondary) !important;
+  }
+
+  :is(.app-main, .app-portal) :is(.text-slate-500, .text-slate-400, .text-slate-300) {
+    color: var(--text-muted) !important;
+  }
+
+  :is(.app-main, .app-portal):is(.border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-300),
+  :is(.app-main, .app-portal)
+    :is(.border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-300) {
+    border-color: var(--border-subtle) !important;
+  }
+
+  :is(.app-main, .app-portal) .hover\:bg-slate-50:hover,
+  :is(.app-main, .app-portal) .hover\:bg-slate-100:hover {
+    background-color: var(--bg-3) !important;
+  }
+
+  :is(.app-main, .app-portal) .card-header > *:only-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    background: var(--bg-0);
+  }
+
+  html.theme-dark {
+    color-scheme: dark;
+  }
+
+  html.theme-light {
+    color-scheme: light;
+  }
+
+  html.density-comfortable {
+    /* default via tokens */
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    color: var(--text-primary);
+    background: var(--bg-0);
+    letter-spacing: var(--tracking-normal);
+    font-feature-settings: 'kern', 'liga';
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  ::selection {
+    background: rgba(var(--accent-rgb), 0.2);
+  }
+}

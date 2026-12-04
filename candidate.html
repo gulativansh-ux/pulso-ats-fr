@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate · Craig Cain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.5.0/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --ink:#16181d; --ink-2:#5b616e; --ink-3:#8c92a0;
+  --line:#e6e8ec; --line-2:#d3d7de; --accent:#2f6f5e; --accent-bg:#e7f1ee;
+  --danger:#b42318; --danger-bg:#fef3f2; --danger-line:#f2c9c4;
+  --success:#2f6f5e; --success-bg:#e7f1ee; --warn:#b7791f;
+  --radius:10px; --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:'IBM Plex Mono',monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:16px;padding:0 24px;height:56px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.brand .logo{width:26px;height:26px;border-radius:7px;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px}
+.crumbs{color:var(--ink-3);font-size:13px;display:flex;align-items:center;gap:7px}
+.crumbs .sep{opacity:.5}
+.crumbs b{color:var(--ink-2);font-weight:500}
+.topbar .spacer{flex:1}
+.viewtoggle{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px}
+.viewtoggle button{border:0;background:transparent;font:inherit;font-size:12.5px;color:var(--ink-2);
+  padding:5px 13px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.viewtoggle button.on{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:var(--shadow)}
+.iconbtn{width:34px;height:34px;border:1px solid var(--line);background:var(--panel);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);cursor:pointer}
+.iconbtn:hover{border-color:var(--line-2)}
+
+/* page */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 24px 60px}
+
+/* header card */
+.headcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  padding:20px 24px;margin-bottom:16px}
+.headtop{display:flex;align-items:flex-start;gap:16px}
+.avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;object-fit:cover;
+  background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:19px}
+.hname{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hname h1{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.role{color:var(--ink-2);font-size:14px;margin-top:3px}
+.loc{color:var(--ink-3);font-size:13px;margin-top:2px;display:flex;align-items:center;gap:5px}
+.pill{font-size:12px;padding:3px 10px;border-radius:20px;font-weight:500;white-space:nowrap}
+.pill.green{background:var(--success-bg);color:var(--success)}
+.pill.gray{background:var(--bg);color:var(--ink-2);border:1px solid var(--line)}
+.applied{flex-shrink:0;text-align:right;max-width:230px;padding-right:20px;border-right:1px solid var(--line)}
+.applied .k{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.applied .v{font-size:14px;font-weight:600;margin-top:4px;line-height:1.35}
+.applied .co{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.rating{text-align:right;flex-shrink:0}
+.rating .stars{display:flex;align-items:center;gap:3px;justify-content:flex-end;font-size:15px}
+.rating .stars .n{font-weight:600;font-size:15px;color:var(--ink)}
+.rating .stars .d{color:var(--ink-3);font-size:13px}
+.rating small{color:var(--ink-3);font-size:11.5px;display:block;margin-top:2px}
+
+/* alert banner */
+.alert{margin-top:16px;background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:9px;
+  padding:10px 13px;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--danger)}
+.alert i{font-size:16px}
+.alert b{font-weight:600}
+
+/* detail grid */
+.details{display:grid;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.client-only.details{grid-template-columns:repeat(4,1fr)}
+.recruiter-only.details{grid-template-columns:repeat(4,1fr)}
+.field{padding:11px 13px;border:1px solid transparent;border-radius:9px;min-width:0}
+.field .k{font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field .v{font-size:15px;margin-top:5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field .v.muted{color:var(--ink-3);font-weight:400}
+.field .v .unit{font-size:12px;color:var(--ink-3);font-weight:400}
+.field.metric{background:var(--bg)}
+.field.flag{background:var(--danger-bg);border-color:var(--danger-line)}
+.field.flag .k{color:var(--danger);display:flex;align-items:center;gap:5px}
+.field.flag .k i{flex-shrink:0}
+.field.flag .v{color:var(--danger)}
+.field .links{display:flex;gap:14px;margin-top:5px}
+.field .links a{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+@media(max-width:720px){
+  .client-only.details,.recruiter-only.details{grid-template-columns:repeat(2,1fr)}
+}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin:16px 0}
+.tabs .tab{font-size:13px;padding:8px 14px;border-radius:8px;color:var(--ink-2);cursor:pointer;
+  display:flex;align-items:center;gap:7px;border:1px solid transparent}
+.tabs .tab i{font-size:15px}
+.tabs .tab.on{background:var(--panel);border-color:var(--line-2);color:var(--ink);font-weight:500;box-shadow:var(--shadow)}
+
+/* body layout */
+.body{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px 24px}
+.card + .card{margin-top:16px}
+.card h2{font-size:16px;font-weight:600;margin-bottom:11px;letter-spacing:-.01em}
+.card h2.mt{margin-top:22px}
+.card p.sum{color:var(--ink-2);font-size:14px;line-height:1.65}
+.skills{display:flex;flex-wrap:wrap;gap:7px}
+.skill{font-size:12.5px;padding:5px 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+
+/* resume viewer */
+.viewer{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.viewer .bar{background:#1f2228;color:#c9cdd6;padding:9px 14px;display:flex;align-items:center;gap:14px;font-size:12.5px}
+.viewer .bar .fname{display:flex;align-items:center;gap:8px}
+.viewer .bar .sp{flex:1}
+.viewer .bar .ctrl{display:flex;align-items:center;gap:10px;color:#8b909c}
+.viewer .bar .ctrl i{cursor:pointer}
+.viewer .page{background:#eceef1;padding:22px;display:flex;justify-content:center}
+.doc{background:#fff;width:100%;max-width:520px;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.09);
+  display:grid;grid-template-columns:150px 1fr;overflow:hidden;min-height:340px}
+.doc .side{background:#22333b;color:#cdd6da;padding:22px 16px;font-size:11.5px}
+.doc .side h3{color:#fff;font-size:12px;font-weight:600;margin:0 0 8px;letter-spacing:.03em}
+.doc .side .grp{margin-bottom:18px}
+.doc .side a{color:#9fd8c5;word-break:break-all;font-size:11px}
+.doc .side ul{list-style:none;line-height:1.9}
+.doc .main{padding:24px 22px}
+.doc .main h2{font-size:24px;font-weight:600;color:#1a1a1a;letter-spacing:-.02em;margin:0}
+.doc .main .subtitle{color:#666;font-size:12px;margin-top:6px;line-height:1.5}
+.doc .main .rule{height:1px;background:#eee;margin:16px 0}
+.doc .main h4{font-size:14px;font-weight:600;margin:0 0 7px}
+.doc .main .para{color:#555;font-size:12px;line-height:1.7}
+
+/* side column */
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px}
+.mini + .mini{margin-top:14px}
+.mini h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);margin-bottom:11px}
+.mini .apply{font-size:14px;font-weight:500}
+.mini .apply small{display:block;color:var(--ink-2);font-weight:400;font-size:13px;margin-top:2px}
+.stagesel{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;align-items:center;
+  justify-content:space-between;font-size:13.5px;cursor:pointer}
+.stagesel:hover{border-color:var(--line-2)}
+.mini .meta{color:var(--ink-3);font-size:12px;margin-top:9px}
+.video{background:#14161a;border-radius:9px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;position:relative}
+.video .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.video .dur{position:absolute;bottom:8px;right:10px;font-size:11px;color:#c9cdd6;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:4px}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.btn{font-size:14px;padding:11px;border-radius:9px;text-align:center;font-weight:500;cursor:pointer;border:1px solid var(--line-2);background:var(--panel);color:var(--ink)}
+.btn:hover{border-color:#b8bdc7}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#28604f}
+
+/* recruiter-only / client-only visibility */
+body[data-view="client"] .recruiter-only{display:none}
+body[data-view="recruiter"] .client-only{display:none}
+
+@media(max-width:900px){
+  .body{grid-template-columns:1fr}
+  .crumbs{display:none}
+}
+</style>
+</head>
+<body data-view="client">
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+
+<div class="topbar">
+  <div class="brand"><span class="logo"><i class="ti ti-users"></i></span> Talent</div>
+  <div class="crumbs"><span>Pipeline</span><span class="sep">/</span><span>Lead Security &amp; Infrastructure Engineer</span><span class="sep">/</span><b>Craig Cain</b></div>
+  <div class="spacer"></div>
+  <div class="viewtoggle" role="tablist" aria-label="View mode">
+    <button id="btn-client" class="on" onclick="setView('client')"><i class="ti ti-eye"></i> Client view</button>
+    <button id="btn-recruiter" onclick="setView('recruiter')"><i class="ti ti-user-cog"></i> Recruiter view</button>
+  </div>
+  <div class="iconbtn" title="Download"><i class="ti ti-download"></i></div>
+  <div class="iconbtn" title="More"><i class="ti ti-dots"></i></div>
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER CARD -->
+  <div class="headcard">
+    <div class="headtop">
+      <div class="avatar">CC</div>
+      <div style="flex:1;min-width:0">
+        <div class="hname">
+          <h1>Craig Cain</h1>
+          <span class="pill green">In consideration</span>
+          <span class="pill gray recruiter-only">Inbox · 15d</span>
+        </div>
+        <div class="role">Lead Security and Infrastructure Engineer · senior</div>
+        <div class="loc"><i class="ti ti-map-pin"></i> Meridian, Idaho, United States</div>
+      </div>
+      <div class="applied">
+        <div class="k">Applied for</div>
+        <div class="v">Lead Security and Infrastructure Engineer</div>
+        <div class="co">Rise Works</div>
+      </div>
+      <div class="rating">
+        <div class="stars">
+          <i class="ti ti-star-filled" style="color:#e0a63b"></i>
+          <span class="n">4.3</span><span class="d">/ 5</span>
+        </div>
+        <small>Recruiter rating</small>
+      </div>
+    </div>
+
+    <!-- recruiter alert -->
+    <div class="alert recruiter-only" id="alert">
+      <i class="ti ti-alert-circle"></i>
+      <span><b id="alert-n">0</b> <span id="alert-txt">required fields missing before this candidate can be sent to the client</span></span>
+    </div>
+
+    <!-- CLIENT detail grid -->
+    <div class="details client-only">
+      <div class="field metric"><div class="k">Bill rate</div><div class="v">$95–$120 <span class="unit">/ hr</span></div></div>
+      <div class="field metric"><div class="k">Seniority</div><div class="v">Senior</div></div>
+      <div class="field metric"><div class="k">Language</div><div class="v">English</div></div>
+      <div class="field metric"><div class="k">Links</div><div class="v"><div class="links">
+        <a href="#"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="ti ti-brand-github"></i> GitHub</a>
+      </div></div></div>
+    </div>
+
+    <!-- RECRUITER detail grid (built by JS from data) -->
+    <div class="details recruiter-only" id="rec-details"></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab"><i class="ti ti-checkbox"></i> Review outcome</div>
+    <div class="tab"><i class="ti ti-message"></i> Comments</div>
+    <div class="tab on"><i class="ti ti-file-text"></i> Resume</div>
+    <div class="tab"><i class="ti ti-send"></i> Client request</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <div>
+      <div class="card">
+        <h2>Summary</h2>
+        <p class="sum">Over 10 years across data integration and DevOps, with hands-on depth in Google Cloud Platform, security engineering, and distributed systems. Has led projects optimizing cloud infrastructure and data pipelines — a strong fit for a role centered on cloud, security, and Web3.</p>
+
+        <h2 class="mt">Top skills</h2>
+        <div class="skills">
+          <span class="skill">Google BigQuery</span>
+          <span class="skill">GCP · AWS · Azure</span>
+          <span class="skill">Distributed systems</span>
+          <span class="skill">Snowflake</span>
+          <span class="skill">DevOps</span>
+          <span class="skill">Web3 · DeFi</span>
+        </div>
+
+        <h2 class="mt">Resume</h2>
+        <div class="viewer">
+          <div class="bar">
+            <div class="fname"><i class="ti ti-menu-2"></i> Resume.pdf</div>
+            <div class="sp"></div>
+            <div class="ctrl">
+              <i class="ti ti-minus"></i><span class="mono">90%</span><i class="ti ti-plus"></i>
+              <span style="opacity:.4">|</span><span class="mono">1 / 5</span>
+              <i class="ti ti-rotate-clockwise"></i><i class="ti ti-download"></i>
+            </div>
+          </div>
+          <div class="page">
+            <div class="doc">
+              <div class="side">
+                <div class="grp">
+                  <h3>Contact</h3>
+                  <a href="#">linkedin.com/in/craig-c</a><br><br>
+                  <a href="#">eVow.io</a><br><br>
+                  <a href="#">github.com/c1im4cu5</a>
+                </div>
+                <div class="grp">
+                  <h3>Top Skills</h3>
+                  <ul><li>Google BigQuery</li><li>Axios</li><li>BigNumber</li></ul>
+                </div>
+              </div>
+              <div class="main">
+                <h2>Craig Cain</h2>
+                <div class="subtitle">Solutions Architect · 0→1 Builder · Cloud Architecture &amp; Data Strategy (GCP, AWS, Azure) · Distributed Systems</div>
+                <div class="rule"></div>
+                <h4>Summary</h4>
+                <div class="para">Whether architecting high-frequency trading systems or engineering data lakes that cut SaaS overhead, the focus stays the same: precision, scalability, and measurable business impact — bridging legacy enterprise systems and modern distributed architecture.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE -->
+    <div>
+      <div class="mini recruiter-only">
+        <h3>Stage</h3>
+        <div class="stagesel">Inbox <i class="ti ti-chevron-down" style="color:var(--ink-3)"></i></div>
+        <div class="meta">In this stage 15d 20h</div>
+      </div>
+
+      <div class="mini">
+        <h3>Interview recording</h3>
+        <div class="video"><div class="play"><i class="ti ti-player-play"></i></div><span class="dur">12:04</span></div>
+      </div>
+
+      <div class="actions">
+        <div class="btn primary client-only">Request interview</div>
+        <div class="btn client-only">Pass</div>
+        <div class="btn primary recruiter-only">Advance candidate</div>
+        <div class="btn recruiter-only">Reject</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// candidate data — the recruiter grid + flags are driven off this
+const candidate = {
+  email:"thebrotherscain@gmail.com",
+  phone:"",            // optional
+  seniority:"Senior",
+  language:"English",
+  salaryExpectation:"", // required -> flags
+  billRate:"",          // required -> flags
+  linkedin:""           // required -> flags
+};
+
+const REQUIRED = {
+  salaryExpectation:"Salary expectation",
+  billRate:"Bill rate",
+  linkedin:"LinkedIn"
+};
+
+function fieldHTML(label, value, {required=false, optional=false}={}){
+  const empty = !value || !String(value).trim();
+  if(required && empty){
+    return `<div class="field flag">
+      <div class="k"><i class="ti ti-alert-triangle"></i>${label}</div>
+      <div class="v">Missing</div></div>`;
+  }
+  if(empty && optional){
+    return `<div class="field metric"><div class="k">${label}</div><div class="v muted">Not provided</div></div>`;
+  }
+  return `<div class="field metric"><div class="k">${label}</div><div class="v" title="${value}">${value}</div></div>`;
+}
+
+function renderRecruiter(){
+  const g = document.getElementById('rec-details');
+  g.innerHTML =
+    fieldHTML("Email", candidate.email) +
+    fieldHTML("Phone", candidate.phone, {optional:true}) +
+    fieldHTML("Seniority", candidate.seniority) +
+    fieldHTML("Language", candidate.language) +
+    fieldHTML("Salary expectation", candidate.salaryExpectation, {required:true}) +
+    fieldHTML("Bill rate", candidate.billRate, {required:true}) +
+    fieldHTML("LinkedIn", candidate.linkedin, {required:true});
+
+  // count missing required
+  const missing = Object.keys(REQUIRED).filter(k => !candidate[k] || !String(candidate[k]).trim());
+  document.getElementById('alert-n').textContent = missing.length;
+  document.getElementById('alert-txt').textContent =
+    `required field${missing.length>1?'s':''} missing before this candidate can be sent to the client`;
+  updateAlert();
+}
+
+// alert shows only in recruiter view AND when something is missing
+function updateAlert(){
+  const missing = Object.keys(REQUIRED).filter(k => !candidate[k] || !String(candidate[k]).trim());
+  const show = document.body.dataset.view === 'recruiter' && missing.length > 0;
+  document.getElementById('alert').style.display = show ? 'flex' : 'none';
+}
+
+function setView(v){
+  document.body.dataset.view = v;
+  document.getElementById('btn-client').classList.toggle('on', v==='client');
+  document.getElementById('btn-recruiter').classList.toggle('on', v==='recruiter');
+  document.getElementById('live').textContent = v==='client' ? 'Client view' : 'Recruiter view';
+  updateAlert();
+}
+
+renderRecruiter();
+</script>
+</body>
+</html>

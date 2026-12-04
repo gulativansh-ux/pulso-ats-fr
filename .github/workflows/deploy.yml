@@ -1,0 +1,73 @@
+name: Deploy (Vite -> S3 + CloudFront)
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-pulso-ats-fe-main
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
+          VITE_CLARITY_PROJECT_ID: ${{ secrets.VITE_CLARITY_PROJECT_ID }}
+          VITE_AGENT_REST_URL: ${{ secrets.VITE_AGENT_REST_URL }}
+          VITE_AGENT_OUTREACH_URL: ${{ secrets.VITE_AGENT_OUTREACH_URL }}
+          VITE_ENABLE_LINKEDIN_COOKIE_VALIDATION: ${{ secrets.VITE_ENABLE_LINKEDIN_COOKIE_VALIDATION }}
+          VITE_BRAND_NAME: ${{ secrets.VITE_BRAND_NAME }}
+          VITE_APP_TITLE: ${{ secrets.VITE_APP_TITLE }}
+          VITE_BRAND_TAGLINE: ${{ secrets.VITE_BRAND_TAGLINE }}
+          VITE_BRAND_LOGO_URL: ${{ secrets.VITE_BRAND_LOGO_URL }}
+          VITE_BRAND_LOGO_URL_DARK: ${{ secrets.VITE_BRAND_LOGO_URL_DARK }}
+          VITE_BRAND_LOGO_ASPECT: ${{ secrets.VITE_BRAND_LOGO_ASPECT }}
+          VITE_BRAND_LOGO_LAYOUT: ${{ secrets.VITE_BRAND_LOGO_LAYOUT }}
+          VITE_BRAND_LOGIN_ICON_SIZE: ${{ secrets.VITE_BRAND_LOGIN_ICON_SIZE }}
+          VITE_BRAND_LOGIN_TEXT_SIZE: ${{ secrets.VITE_BRAND_LOGIN_TEXT_SIZE }}
+          VITE_BRAND_LOGIN_MARGIN_BOTTOM: ${{ secrets.VITE_BRAND_LOGIN_MARGIN_BOTTOM }}
+          VITE_FAVICON_URL: ${{ secrets.VITE_FAVICON_URL }}
+          VITE_APP_STORAGE_PREFIX: ${{ secrets.VITE_APP_STORAGE_PREFIX }}
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+          VITE_APP_ENV: production
+        run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Upload assets (cached)
+        run: |
+          aws s3 sync dist s3://${{ secrets.S3_BUCKET }} \
+            --delete \
+            --exclude "index.html" \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Upload index.html (no-cache)
+        run: |
+          aws s3 cp dist/index.html s3://${{ secrets.S3_BUCKET }}/index.html \
+            --cache-control "no-cache,no-store,must-revalidate" \
+            --content-type "text/html"
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*"

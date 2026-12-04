@@ -1,0 +1,102 @@
+name: Deploy staging (Vite -> S3 + CloudFront)
+
+on:
+  push:
+    branches: ["staging"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-pulso-ats-fe-staging
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require staging AWS targets
+        env:
+          STAGING_S3_BUCKET: ${{ secrets.STAGING_S3_BUCKET }}
+          STAGING_CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.STAGING_CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          if [ -z "$STAGING_S3_BUCKET" ] || [ -z "$STAGING_CLOUDFRONT_DISTRIBUTION_ID" ]; then
+            echo "::error::Add GitHub secrets STAGING_S3_BUCKET and STAGING_CLOUDFRONT_DISTRIBUTION_ID. Staging must use its own bucket and CloudFront distribution, not production."
+            exit 1
+          fi
+
+      # A missing brand secret is otherwise invisible: the build succeeds and
+      # staging quietly ships Upstart AEC branding with every user signed out.
+      - name: Require branding secrets
+        env:
+          VITE_BRAND_NAME: ${{ secrets.VITE_BRAND_NAME }}
+          VITE_APP_STORAGE_PREFIX: ${{ secrets.VITE_APP_STORAGE_PREFIX }}
+        run: |
+          if [ -z "$VITE_BRAND_NAME" ] || [ -z "$VITE_APP_STORAGE_PREFIX" ]; then
+            echo "::error::Add GitHub secrets VITE_BRAND_NAME and VITE_APP_STORAGE_PREFIX. Without them the build falls back to the Upstart AEC defaults and changes the localStorage auth keys."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          VITE_API_BASE_URL: https://pu-f882dd85edc6403f8973d04ebc9cdc92.ecs.us-east-2.on.aws
+          VITE_CLARITY_PROJECT_ID: ${{ secrets.VITE_CLARITY_PROJECT_ID }}
+          VITE_AGENT_REST_URL: https://pu-f882dd85edc6403f8973d04ebc9cdc92.ecs.us-east-2.on.aws/agent/rest/v1
+          VITE_AGENT_OUTREACH_URL: https://pu-f882dd85edc6403f8973d04ebc9cdc92.ecs.us-east-2.on.aws/agent
+          VITE_ENABLE_LINKEDIN_COOKIE_VALIDATION: ${{ secrets.VITE_ENABLE_LINKEDIN_COOKIE_VALIDATION }}
+          # Branding is the same on staging and production, so these reuse the
+          # production secrets. Without them the build silently falls back to the
+          # Upstart AEC defaults in src/app/config/brandConfig.ts.
+          VITE_BRAND_NAME: ${{ secrets.VITE_BRAND_NAME }}
+          VITE_APP_TITLE: ${{ secrets.VITE_APP_TITLE }}
+          VITE_BRAND_TAGLINE: ${{ secrets.VITE_BRAND_TAGLINE }}
+          VITE_BRAND_LOGO_URL: ${{ secrets.VITE_BRAND_LOGO_URL }}
+          VITE_BRAND_LOGO_URL_DARK: ${{ secrets.VITE_BRAND_LOGO_URL_DARK }}
+          VITE_BRAND_LOGO_ASPECT: ${{ secrets.VITE_BRAND_LOGO_ASPECT }}
+          VITE_BRAND_LOGO_LAYOUT: ${{ secrets.VITE_BRAND_LOGO_LAYOUT }}
+          VITE_BRAND_LOGIN_ICON_SIZE: ${{ secrets.VITE_BRAND_LOGIN_ICON_SIZE }}
+          VITE_BRAND_LOGIN_TEXT_SIZE: ${{ secrets.VITE_BRAND_LOGIN_TEXT_SIZE }}
+          VITE_BRAND_LOGIN_MARGIN_BOTTOM: ${{ secrets.VITE_BRAND_LOGIN_MARGIN_BOTTOM }}
+          VITE_FAVICON_URL: ${{ secrets.VITE_FAVICON_URL }}
+          # Builds the localStorage auth keys. A different value here signs every
+          # staging user out, so it must never be left to the default.
+          VITE_APP_STORAGE_PREFIX: ${{ secrets.VITE_APP_STORAGE_PREFIX }}
+          # "Import from Drive" sign-in. One OAuth client serves staging and production.
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+          VITE_APP_ENV: staging
+        run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Upload assets (cached)
+        run: |
+          aws s3 sync dist s3://${{ secrets.STAGING_S3_BUCKET }} \
+            --delete \
+            --exclude "index.html" \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Upload index.html (no-cache)
+        run: |
+          aws s3 cp dist/index.html s3://${{ secrets.STAGING_S3_BUCKET }}/index.html \
+            --cache-control "no-cache,no-store,must-revalidate" \
+            --content-type "text/html"
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.STAGING_CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*"

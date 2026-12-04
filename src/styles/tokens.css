@@ -1,0 +1,223 @@
+/* Pulso ATS — design tokens
+ *
+ * Ported from pulsopeople.com (/_astro/Layout.*.css + index.*.css).
+ *   - Light theme is a direct port of the site's :root palette.
+ *   - Dark theme is derived from the site's navy "band" sections, which are the
+ *     only dark surfaces the brand defines: --co-bg #10306E ground,
+ *     --co-btn-bg #48E8FB actions on --co-btn-fg #10306E text, warm-white copy.
+ *   - The site uses a flat 2px radius everywhere and IBM Plex Sans / Mono.
+ */
+
+:root {
+
+  /* ---------- Dark theme (default) — navy ladder anchored on the brand ---------- */
+  --bg-0: #01102f;
+  --bg-1: #04193f;
+  --bg-2: #0a2350;
+  --bg-3: #10306e;
+  --bg-4: #1a3f86;
+
+  /* Site uses rgba(247,246,243,.18/.22) rules on navy */
+  --border-subtle: rgba(247, 246, 243, 0.1);
+  --border: rgba(247, 246, 243, 0.18);
+  --border-strong: rgba(247, 246, 243, 0.3);
+
+  --text-primary: #f7f6f3;
+  --text-secondary: #b9bfc9;
+  --text-muted: #98a2b2;
+  --text-faint: #6d7c94;
+  --text-inverse: #10306e; /* copy that sits on an accent fill (--co-btn-fg) */
+
+  --accent-primary: #48e8fb;
+  --accent-primary-soft: #8ef2fd;
+  --accent-rgb: 72, 232, 251;
+  --accent-blue: #1a6dff;
+  --accent-blue-rgb: 26, 109, 255;
+  --accent-cyan: #48e8fb;
+  --accent-sky: #c8e4ff;
+  --accent-mint: #7fe3f5;
+  --accent-purple: #8aa4ff;
+  --accent-magenta: #5b8dff;
+
+  --accent-amber: #f2a413;
+  --accent-amber-rgb: 242, 164, 19;
+  --accent-orange: #ff9a4d;
+  --accent-red: #ff6a6a;
+  --accent-red-rgb: 255, 106, 106;
+
+  /* Primary actions are flat, per the site. Kept as a gradient token because
+     ~18 call sites paint with `background: var(--gradient-brand)`. */
+  --gradient-brand: linear-gradient(var(--accent-primary), var(--accent-primary));
+  --gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(72, 232, 251, 0.16),
+    rgba(26, 109, 255, 0.16)
+  );
+  --gradient-text: linear-gradient(135deg, #48e8fb 0%, #c8e4ff 100%);
+  --gradient-text-pinkish: linear-gradient(135deg, #48e8fb 0%, #8aa4ff 100%);
+
+  /* The brand has no aurora; these stay as very quiet navy/blue washes. */
+  --gradient-aurora-1:
+    radial-gradient(at 20% 30%, rgba(26, 109, 255, 0.22) 0%, transparent 55%),
+    radial-gradient(at 80% 70%, rgba(72, 232, 251, 0.14) 0%, transparent 55%),
+    radial-gradient(at 50% 50%, rgba(16, 48, 110, 0.35) 0%, transparent 65%);
+  --gradient-aurora-2:
+    radial-gradient(at 30% 20%, rgba(72, 232, 251, 0.16) 0%, transparent 55%),
+    radial-gradient(at 70% 80%, rgba(26, 109, 255, 0.24) 0%, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(16, 48, 110, 0.3) 0%, transparent 60%);
+  --gradient-hero: linear-gradient(
+    135deg,
+    rgba(26, 109, 255, 0.1) 0%,
+    rgba(72, 232, 251, 0.06) 100%
+  );
+
+  /* ---------- Typography ---------- */
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-brand: var(--font-display);
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --fs-14: 14px;
+  --tracking-normal: 0;
+  --tracking-tighter: -0.04em; /* site .display */
+
+  /* ---------- Shape — the site is a flat 2px everywhere ---------- */
+  --r-lg: 3px;
+
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --header-h: 64px;
+  --density-row-y: 14px;
+
+  /* Navy-tinted depth; the site's own panel shadow is 0 8px 32px #10306e1f */
+  --shadow-sm: 0 1px 2px rgba(1, 16, 47, 0.5);
+  --shadow-md: 0 4px 16px rgba(1, 16, 47, 0.45);
+  --shadow-lg: 0 8px 32px rgba(1, 16, 47, 0.55);
+  --glow-accent: 0 0 0 1px rgba(72, 232, 251, 0.35);
+
+  --btn-primary-text: var(--text-inverse);
+  --btn-primary-shadow: none;
+  --btn-primary-shadow-hover: 0 4px 16px -4px rgba(72, 232, 251, 0.4);
+
+  /* ---------- Legacy aliases ---------- */
+  --accent: var(--accent-primary);
+  --accent-hover: var(--accent-primary-soft);
+  --sidebar-bg: var(--bg-1);
+  --sidebar-text: var(--text-secondary);
+  --sidebar-text-active: var(--text-primary);
+  --sidebar-active-bg: rgba(72, 232, 251, 0.12);
+  --sidebar-hover-bg: rgba(247, 246, 243, 0.06);
+  --surface: var(--bg-2);
+  --surface-muted: var(--bg-3);
+  --fg: var(--text-primary);
+  --fg-muted: var(--text-muted);
+  --ring: var(--accent-primary);
+
+  --link-accent: var(--accent-sky);
+  --surface-inset: rgba(247, 246, 243, 0.04);
+  --row-highlight-bg: rgba(72, 232, 251, 0.08);
+  --row-highlight-hover: rgba(72, 232, 251, 0.12);
+  --jobs-title-hover: var(--accent-sky);
+  --rating-star-empty-color: #2b4171;
+}
+
+:root.density-compact {
+  --density-row-y: 10px;
+}
+:root.density-comfortable {
+  --density-row-y: 14px;
+}
+:root.density-spacious {
+  --density-row-y: 18px;
+}
+
+/* Optional accent variants, kept within the Pulso family */
+:root.accent-mint {
+  --accent-primary: #7fe3f5;
+  --accent-rgb: 127, 227, 245;
+}
+
+:root.accent-indigo {
+  --accent-primary: #1a6dff;
+  --accent-rgb: 26, 109, 255;
+  --text-inverse: #ffffff;
+}
+
+/* ---------- Light theme — a direct port of the pulsopeople.com palette ---------- */
+html.theme-light {
+  --bg-0: #f7f6f3; /* --field */
+  --bg-1: #ffffff; /* --surface */
+  --bg-2: #ffffff;
+  --bg-3: #f2f5fd; /* --fill */
+  --bg-4: #e6e3db; /* --rule-soft */
+
+  --border-subtle: #e6e3db; /* --rule-soft */
+  --border: #d9d6ce; /* --rule */
+  --border-strong: #b9b5aa; /* --rule-strong */
+
+  --text-primary: #10306e; /* --ink: headings are navy on the site */
+  --text-secondary: #2c313a; /* --text */
+  --text-muted: #4b5160; /* --muted */
+  --text-faint: #9a978e; /* --faint */
+  --text-inverse: #ffffff; /* --btn-fg */
+
+  --accent-primary: #1a6dff; /* --accent */
+  --accent-primary-soft: #5b93ff;
+  --accent-rgb: 26, 109, 255;
+  --accent-mint: #0aa2c0;
+  --accent-purple: #4460c0;
+  --accent-magenta: #1a6dff;
+
+  --accent-amber: #b26a00;
+  --accent-amber-rgb: 178, 106, 0;
+  --accent-orange: #c2610a;
+  --accent-red: #c62828;
+  --accent-red-rgb: 198, 40, 40;
+
+  /* Site buttons: flat navy, hover to electric blue, white label. */
+  --gradient-brand: linear-gradient(#10306e, #10306e);
+  --gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(26, 109, 255, 0.1),
+    rgba(16, 48, 110, 0.08)
+  );
+  --gradient-text: linear-gradient(135deg, #10306e 0%, #1a6dff 100%);
+  --gradient-text-pinkish: linear-gradient(135deg, #10306e 0%, #4460c0 100%);
+
+  --gradient-aurora-1:
+    radial-gradient(at 20% 30%, rgba(26, 109, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(at 80% 70%, rgba(72, 232, 251, 0.06) 0%, transparent 55%);
+  --gradient-aurora-2:
+    radial-gradient(at 30% 20%, rgba(26, 109, 255, 0.07) 0%, transparent 55%),
+    radial-gradient(at 70% 80%, rgba(16, 48, 110, 0.06) 0%, transparent 55%);
+  --gradient-hero: linear-gradient(135deg, #f2f5fd 0%, #ffffff 100%);
+  --gradient-dashboard-hero: linear-gradient(135deg, #f2f5fd 0%, #ffffff 60%, #f7f6f3 100%);
+  --gradient-dashboard-kpi: linear-gradient(145deg, #f2f5fd 0%, #ffffff 100%);
+
+  --shadow-sm: 0 1px 2px rgba(16, 48, 110, 0.06);
+  --shadow-md: 0 4px 16px rgba(16, 48, 110, 0.1);
+  --shadow-lg: 0 8px 32px rgba(16, 48, 110, 0.12); /* the site's panel shadow */
+  --glow-accent: 0 0 0 1px rgba(26, 109, 255, 0.35);
+
+  --btn-primary-text: #ffffff;
+  --btn-primary-shadow: none;
+  --btn-primary-shadow-hover: 0 4px 16px -6px rgba(16, 48, 110, 0.45);
+
+  --sidebar-hover-bg: rgba(16, 48, 110, 0.05);
+  --sidebar-active-bg: rgba(26, 109, 255, 0.1);
+  --input-hover-border: #b9b5aa;
+  --table-head-bg: #f7f6f3;
+  --table-row-hover: #f2f5fd;
+
+  --link-accent: #1a6dff;
+  --surface-inset: #f7f6f3;
+  --row-highlight-bg: rgba(26, 109, 255, 0.07);
+  --row-highlight-hover: rgba(26, 109, 255, 0.11);
+  --jobs-title-hover: #1a6dff;
+  --rating-star-empty-color: #d9d6ce;
+}
+
+:root.accent-indigo.theme-light,
+html.theme-light:root.accent-indigo {
+  --text-inverse: #ffffff;
+}

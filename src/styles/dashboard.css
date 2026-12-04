@@ -1,0 +1,274 @@
+/* Dashboard layout grids */
+.dashboard-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dashboard-stack > .card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dashboard-hero {
+  padding: 44px 36px;
+  min-height: 280px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dashboard-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  min-height: 192px;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-hero-copy {
+  max-width: 520px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.display .accent-dot,
+.card-title .accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  background: var(--gradient-brand);
+  border-radius: 50%;
+  vertical-align: middle;
+  box-shadow: var(--glow-accent);
+}
+
+.dashboard-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  flex: 0 1 360px;
+  max-width: 100%;
+}
+
+.grid-dashboard-2-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  align-items: start;
+}
+
+.dashboard-job-requests-card {
+  align-self: start;
+  width: 100%;
+}
+
+.grid-dashboard-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.dashboard-chart-wrap {
+  height: 200px;
+  position: relative;
+}
+
+.dashboard-chart-wrap--bar {
+  height: 220px;
+}
+
+.dashboard-chart-wrap--donut {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-task-row {
+  padding: 10px 8px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  gap: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.dashboard-task-row--warn {
+  border-color: rgba(var(--accent-red-rgb), 0.2);
+}
+
+.dashboard-client-row {
+  padding: 8px 4px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 120ms ease;
+}
+
+.dashboard-client-row:hover {
+  background: var(--bg-3);
+}
+
+.dashboard-job-requests-table-wrap {
+  height: 29rem;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dashboard-job-requests-table-wrap .table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-2);
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+@media (max-width: 1100px) {
+  .grid-dashboard-2-1,
+  .grid-dashboard-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .dashboard-hero {
+    min-height: 0;
+    padding: 32px 24px;
+  }
+
+  .dashboard-kpi-grid {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-hero {
+    padding: 24px 16px;
+  }
+
+  .dashboard-hero .display-md {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-hero-copy .muted {
+    font-size: 13px;
+  }
+
+  .dashboard-chart-wrap,
+  .dashboard-chart-wrap--donut {
+    height: min(200px, 52vw);
+  }
+}
+
+/* ---------- Light mode ---------- */
+html.theme-light .dashboard-stack .card {
+  background: var(--bg-1);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-light .dashboard-stack .card.dashboard-hero {
+  background: var(--gradient-dashboard-hero);
+  border-color: rgba(32, 129, 84, 0.12);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-light .dashboard-stack .kpi-card {
+  background: var(--bg-1);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-light .dashboard-stack .kpi-card::before {
+  opacity: 0.4;
+}
+
+html.theme-light .dashboard-stack .kpi-card-glow {
+  opacity: 0.18;
+}
+
+html.theme-light .dashboard-stack .kpi-card .kpi-icon {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
+}
+
+/* Welcome banner — 4 stat cards */
+html.theme-light .dashboard-stack .dashboard-hero .kpi-card {
+  background: var(--gradient-dashboard-kpi);
+  border-color: rgba(32, 129, 84, 0.14);
+  box-shadow: 0 2px 10px rgba(32, 129, 84, 0.08);
+}
+
+html.theme-light .dashboard-stack .dashboard-hero .kpi-card::before {
+  opacity: 0;
+}
+
+html.theme-light .dashboard-stack .dashboard-hero .kpi-card-glow {
+  opacity: 0.14;
+}
+
+html.theme-light .dashboard-stack .dashboard-hero .kpi-card .kpi-label {
+  color: var(--text-muted);
+}
+
+html.theme-light .dashboard-stack .dashboard-hero .kpi-card .kpi-value.gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.theme-light .dashboard-stack .dashboard-hero .kpi-card .kpi-icon {
+  background: rgba(255, 255, 255, 0.7);
+  color: #1b6a45;
+  border: 1px solid rgba(32, 129, 84, 0.1);
+}
+
+html.theme-light .dashboard-task-row {
+  background: var(--bg-2);
+  border-color: var(--border);
+}
+
+html.theme-light .dashboard-client-row:hover {
+  background: var(--bg-2);
+}
+
+html.theme-light .dashboard-stack .dashboard-job-requests-table-wrap .table thead th {
+  background: var(--bg-1);
+}
+
+html.theme-light .dashboard-chart-legend {
+  color: var(--text-secondary);
+}
+
+.dashboard-chart-legend-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}

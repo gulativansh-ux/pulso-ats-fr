@@ -1,0 +1,552 @@
+/* All candidates page (/candidates/jobs-with-candidates, GET /admin/candidates) */
+
+.all-candidates-page .all-candidates-tabs {
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.all-candidates-tabs__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.all-candidates-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.all-candidates-summary__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.all-candidates-summary__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.all-candidates-summary__meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.all-candidates-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.all-candidates-filters__select {
+  width: auto;
+  min-width: 150px;
+  max-width: 260px;
+}
+
+.all-candidates-page .all-candidates-table-wrap {
+  position: relative;
+  max-height: min(75vh, 44rem);
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg-1);
+  box-shadow: var(--shadow-sm);
+}
+
+.all-candidates-table-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.all-candidates-table-overlay__card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-1);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.all-candidates-page .all-candidates-table {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 12px;
+}
+
+.all-candidates-page .all-candidates-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.all-candidates-page .all-candidates-table th {
+  padding: 12px;
+}
+
+.all-candidates-page .all-candidates-table tbody tr {
+  border-top: 1px solid var(--border-subtle);
+  transition: background-color 120ms ease;
+}
+
+.all-candidates-page .all-candidates-table tbody tr:hover {
+  background: var(--bg-2);
+}
+
+/* First row of the next job's group. */
+.all-candidates-page .all-candidates-table tbody tr[data-job-start="true"] {
+  border-top: 2px solid var(--border-strong);
+}
+
+.all-candidates-page .all-candidates-table td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.all-candidates-candidate-btn {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  border-radius: 2px;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.all-candidates-candidate-btn:hover {
+  background: var(--bg-3);
+}
+
+.all-candidates-candidate-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(32, 129, 84, 0.25);
+}
+
+.all-candidates-candidate-avatar {
+  position: relative;
+  display: flex;
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-3);
+  border: 1px solid var(--border-subtle);
+}
+
+.all-candidates-candidate-avatar__initials {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.all-candidates-job-icon {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  background: var(--bg-3);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.all-candidates-recruiter-more {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.all-candidates-recruiter-more:hover {
+  background: var(--bg-3);
+  color: var(--text-primary);
+}
+
+.all-candidates-star-empty {
+  color: var(--rating-star-empty-color);
+}
+
+/* Status pills */
+.candidate-row-status-pill {
+  display: inline-flex;
+  max-width: 200px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.candidate-row-status-pill--inbox {
+  border-color: var(--border);
+  background: var(--bg-3);
+  color: var(--text-secondary);
+}
+
+.candidate-row-status-pill--first {
+  border-color: rgba(64, 213, 240, 0.35);
+  background: rgba(64, 213, 240, 0.12);
+  color: #84e4f5;
+}
+
+.candidate-row-status-pill--hired {
+  border-color: rgba(40, 161, 105, 0.35);
+  background: rgba(40, 161, 105, 0.12);
+  color: #78ddae;
+}
+
+.candidate-row-status-pill--offer {
+  border-color: rgba(53, 204, 134, 0.35);
+  background: rgba(53, 204, 134, 0.12);
+  color: var(--accent-mint);
+}
+
+.candidate-row-status-pill--reviewing {
+  border-color: rgba(var(--accent-amber-rgb), 0.35);
+  background: rgba(var(--accent-amber-rgb), 0.12);
+  color: #edb35c;
+}
+
+.candidate-row-status-pill--client-review {
+  border-color: rgba(140, 178, 249, 0.35);
+  background: rgba(140, 178, 249, 0.12);
+  color: #b7cffb;
+}
+
+.candidate-row-status-pill--client-interview {
+  border-color: rgba(235, 171, 76, 0.35);
+  background: rgba(235, 171, 76, 0.12);
+  color: #f1c480;
+}
+
+.candidate-row-status-pill--default {
+  border-color: rgba(99, 149, 241, 0.35);
+  background: rgba(99, 149, 241, 0.12);
+  color: #a7c4fa;
+}
+
+.candidate-application-status-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.25rem 0.625rem;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.candidate-application-status-pill--consideration {
+  border-color: rgba(40, 161, 105, 0.35);
+  background: rgba(40, 161, 105, 0.12);
+  color: #78ddae;
+}
+
+.candidate-application-status-pill--underrated {
+  border-color: rgba(230, 148, 26, 0.4);
+  background: rgba(230, 148, 26, 0.12);
+  color: #e9a136;
+}
+
+.candidate-application-status-pill--rejected {
+  border-color: rgba(223, 89, 84, 0.35);
+  background: rgba(223, 89, 84, 0.12);
+  color: #f0b3b1;
+}
+
+.candidate-application-status-pill--withdrawn {
+  border-color: rgba(230, 148, 26, 0.35);
+  background: rgba(230, 148, 26, 0.12);
+  color: #edb35c;
+}
+
+.candidate-application-status-pill--default {
+  border-color: rgba(99, 149, 241, 0.35);
+  background: rgba(99, 149, 241, 0.12);
+  color: #a7c4fa;
+}
+
+.all-candidates-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.all-candidates-pagination__status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.all-candidates-pagination__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.all-candidates-pagination--inline {
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg-1);
+  padding: 4px 8px;
+  min-height: 40px;
+  box-shadow: var(--shadow-xs, var(--shadow-sm));
+}
+
+.all-candidates-pagination__page {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.all-candidates-pagination__page:hover:not(:disabled) {
+  background: var(--bg-2);
+  color: var(--text-primary);
+}
+
+.all-candidates-pagination__page[data-active="true"] {
+  border-color: rgba(41, 163, 106, 0.28);
+  background: rgba(41, 163, 106, 0.18);
+  color: #d6f5e7;
+  box-shadow:
+    inset 0 0 0 1px rgba(41, 163, 106, 0.12),
+    0 0 0 1px rgba(41, 163, 106, 0.04);
+}
+
+.all-candidates-pagination__page:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.all-candidates-pagination__nav {
+  height: 30px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease;
+}
+
+.all-candidates-pagination__nav:hover:not(:disabled) {
+  background: var(--bg-2);
+  color: var(--text-primary);
+}
+
+.all-candidates-pagination__nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.all-candidates-pagination__ellipsis {
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .all-candidates-tabs__row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .all-candidates-pagination--inline {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+html.theme-light .all-candidates-page .all-candidates-table-wrap {
+  background: var(--bg-1);
+  border-color: var(--border);
+}
+
+html.theme-light .all-candidates-page .all-candidates-table thead {
+  background: var(--bg-2);
+}
+
+html.theme-light .all-candidates-page .all-candidates-table tbody tr:hover {
+  background: var(--bg-2);
+}
+
+html.theme-light .all-candidates-page .segmented-control {
+  background: var(--bg-2);
+  box-shadow: none;
+}
+
+html.theme-light .all-candidates-page .segmented-control__item[data-active="true"] {
+  background: var(--bg-1);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-light .all-candidates-pagination--inline {
+  background: #ffffff;
+  border-color: rgba(15, 24, 42, 0.08);
+}
+
+html.theme-light .all-candidates-pagination__page[data-active="true"] {
+  background: rgba(27, 106, 69, 0.14);
+  border-color: rgba(27, 106, 69, 0.22);
+  color: #1b6a45;
+  box-shadow: inset 0 0 0 1px rgba(27, 106, 69, 0.08);
+}
+
+html:not(.theme-light) .all-candidates-pagination__page[data-active="true"] {
+  background: rgba(41, 163, 106, 0.22);
+  border-color: rgba(53, 204, 134, 0.34);
+  color: #f0fbf6;
+}
+
+html.theme-light .all-candidates-star-empty {
+  color: var(--rating-star-empty-color);
+}
+
+html.theme-light .candidate-row-status-pill--inbox {
+  border-color: var(--border-strong);
+  background: var(--bg-3);
+  color: var(--text-secondary);
+}
+
+html.theme-light .candidate-row-status-pill--first {
+  border-color: rgba(37, 106, 235, 0.3);
+  background: #f0f5fe;
+  color: #1d5ed8;
+}
+
+html.theme-light .candidate-row-status-pill--hired {
+  border-color: rgba(31, 124, 81, 0.35);
+  background: #eefbf5;
+  color: #196340;
+}
+
+html.theme-light .candidate-row-status-pill--offer {
+  border-color: rgba(32, 129, 84, 0.35);
+  background: #f1fcf7;
+  color: #1b6a45;
+}
+
+html.theme-light .candidate-row-status-pill--reviewing {
+  border-color: rgba(201, 129, 22, 0.35);
+  background: #fdf7ed;
+  color: #aa6e13;
+}
+
+html.theme-light .candidate-row-status-pill--client-review {
+  border-color: rgba(58, 121, 237, 0.3);
+  background: #f4f7fe;
+  color: #2866d9;
+}
+
+html.theme-light .candidate-row-status-pill--client-interview {
+  border-color: rgba(221, 143, 25, 0.35);
+  background: #fdf7ef;
+  color: #ad2621;
+}
+
+html.theme-light .candidate-row-status-pill--default {
+  border-color: rgba(70, 126, 229, 0.3);
+  background: #eff4fe;
+  color: #386bca;
+}
+
+html.theme-light .candidate-application-status-pill--consideration {
+  border-color: rgba(31, 124, 81, 0.28);
+  background: #eefbf5;
+  color: #196340;
+}
+
+html.theme-light .candidate-application-status-pill--underrated {
+  border-color: rgba(201, 129, 22, 0.3);
+  background: #fdf7ed;
+  color: #aa6e13;
+}
+
+html.theme-light .candidate-application-status-pill--rejected {
+  border-color: rgba(213, 46, 41, 0.28);
+  background: #fdf4f3;
+  color: #af2621;
+}
+
+html.theme-light .candidate-application-status-pill--withdrawn {
+  border-color: rgba(201, 129, 22, 0.28);
+  background: #fdf7ed;
+  color: #aa6e13;
+}
+
+html.theme-light .candidate-application-status-pill--default {
+  border-color: rgba(70, 126, 229, 0.28);
+  background: #eff4fe;
+  color: #386bca;
+}

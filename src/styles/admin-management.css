@@ -1,0 +1,167 @@
+/* Management pages: Companies, Recruiters, System Admins */
+
+.admin-management-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+/* Flash / error banners */
+.admin-message {
+  border-radius: 2px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.admin-message--success {
+  border: 1px solid rgba(40, 161, 105, 0.35);
+  background: rgba(40, 161, 105, 0.1);
+  color: #78ddae;
+}
+
+.admin-message--error {
+  border: 1px solid rgba(223, 89, 84, 0.35);
+  background: rgba(223, 89, 84, 0.1);
+  color: #f7d5d4;
+}
+
+.admin-message--error-compact {
+  border-radius: 2px;
+  border: 1px solid rgba(223, 89, 84, 0.35);
+  background: rgba(223, 89, 84, 0.1);
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #f7d5d4;
+}
+
+.admin-message--success-compact {
+  border-radius: 2px;
+  border: 1px solid rgba(40, 161, 105, 0.35);
+  background: rgba(40, 161, 105, 0.1);
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #78ddae;
+}
+
+/* Light mode — directory shell & list */
+html.theme-light .admin-directory-shell {
+  background: var(--bg-1);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-light .admin-directory-shell__header {
+  border-bottom-color: var(--border);
+}
+
+html.theme-light .admin-directory-count-pill {
+  background: var(--bg-3);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+html.theme-light .admin-directory-list {
+  background: var(--bg-1);
+  border-color: var(--border);
+}
+
+html.theme-light .admin-directory-list__head {
+  background: var(--bg-2);
+  border-bottom-color: var(--border);
+  color: var(--text-muted);
+}
+
+html.theme-light .admin-directory-row:hover {
+  background: var(--bg-2);
+}
+
+html.theme-light .admin-directory-avatar {
+  background: var(--bg-3);
+  border-color: var(--border);
+  color: #1b6a45;
+  box-shadow: none;
+}
+
+html.theme-light .admin-directory-badge {
+  border-color: rgba(37, 106, 235, 0.3);
+  background: #f0f5fe;
+  color: #1d5ed8;
+}
+
+html.theme-light .admin-directory-badge--muted {
+  border-color: rgba(201, 129, 22, 0.35);
+  background: #fdf7ed;
+  color: #aa6e13;
+}
+
+html.theme-light .admin-directory-expand {
+  background: var(--bg-2);
+  border-top-color: var(--border);
+}
+
+html.theme-light .admin-directory-member-table {
+  background: var(--bg-1);
+  border-color: var(--border);
+}
+
+html.theme-light .admin-directory-member-table__head {
+  background: var(--bg-2);
+  border-bottom-color: var(--border);
+}
+
+html.theme-light .admin-directory-member-row {
+  border-bottom-color: var(--border-subtle);
+}
+
+html.theme-light .admin-file-trigger {
+  background: var(--bg-1);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+html.theme-light .admin-file-trigger:hover {
+  border-color: rgba(32, 129, 84, 0.4);
+  background: var(--bg-2);
+}
+
+html.theme-light .admin-file-trigger:focus-within {
+  border-color: rgba(32, 129, 84, 0.55);
+  box-shadow: 0 0 0 3px rgba(32, 129, 84, 0.12);
+}
+
+html.theme-light .admin-file-trigger__btn {
+  background: var(--bg-2);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html.theme-light .admin-message--success,
+html.theme-light .admin-message--success-compact {
+  border-color: rgba(31, 124, 81, 0.35);
+  background: #eefbf5;
+  color: #196340;
+}
+
+html.theme-light .admin-message--error,
+html.theme-light .admin-message--error-compact {
+  border-color: rgba(213, 46, 41, 0.3);
+  background: #fdf4f3;
+  color: #af2621;
+}
+
+html.theme-light .admin-management-page .text-slate-700 {
+  color: var(--text-secondary) !important;
+}
+
+.admin-delete-confirm {
+  border: 1px solid rgba(223, 89, 84, 0.25);
+  background: rgba(223, 89, 84, 0.05);
+}
+
+html.theme-light .admin-delete-confirm {
+  border-color: rgba(213, 46, 41, 0.25);
+  background: #fdf4f3;
+}
